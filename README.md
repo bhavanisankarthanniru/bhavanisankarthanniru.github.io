@@ -2,8 +2,10 @@
 
 Welcome to my GitHub repository!
 
-I am a Finance graduate with an MSc in Finance and Investment Banking and a BBA degree.
+Finance graduate with an MSc in Finance & Investment Banking from the University of Hertfordshire, UK, and a BBA degree.
 
-My interests include equity research, financial analysis, company valuation, and financial modelling.
+Interested in Equity Research, Financial Analysis, FP&A, Company Valuation, and Financial Modelling.
 
-This repository will contain my projects and work related to finance and investment research.
+CFA Level I exam candidate – appeared in November 2026, currently awaiting results.
+
+Passionate about financial markets, company analysis, and investment research. Using this GitHub profile to showcase my finance projects, financial models, valuation analysis, and investment research.
