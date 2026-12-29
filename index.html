@@ -1,0 +1,436 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bhavani Shankar | Finance Portfolio</title>
+    <meta name="description" content="Bhavani Shankar's finance portfolio featuring financial analysis, equity research, valuation and financial modelling projects.">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #ffffff;
+            color: #182b49;
+            line-height: 1.7;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 22px 8%;
+            position: sticky;
+            top: 0;
+            background: #ffffff;
+            z-index: 100;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+
+        .logo {
+            width: 42px;
+            height: 42px;
+            border: 2px solid #182b49;
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-weight: bold;
+            font-size: 20px;
+        }
+
+        nav {
+            display: flex;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: #182b49;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        nav a:hover {
+            color: #e9a98d;
+        }
+
+        section {
+            padding: 85px 10%;
+        }
+
+        .hero {
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 50px;
+        }
+
+        .hero-content {
+            max-width: 650px;
+        }
+
+        .hero h1 {
+            font-family: "Monotype Corsiva", "Segoe Script", cursive;
+            font-size: clamp(42px, 6vw, 68px);
+            color: #f4b99d;
+            font-weight: normal;
+            line-height: 1.25;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            font-size: 18px;
+            color: #536176;
+            margin-bottom: 28px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 25px;
+            border-radius: 5px;
+            text-decoration: none;
+            background: #182b49;
+            color: white;
+            font-weight: 600;
+            border: 1px solid #182b49;
+        }
+
+        .btn-outline {
+            background: white;
+            color: #182b49;
+        }
+
+        .btn:hover {
+            opacity: 0.85;
+        }
+
+        .growth-graphic {
+            min-width: 260px;
+            height: 240px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            gap: 13px;
+            position: relative;
+            padding: 20px;
+        }
+
+        .bar {
+            width: 35px;
+            background: #f4b99d;
+            border-radius: 4px 4px 0 0;
+        }
+
+        .bar:nth-child(1) { height: 55px; }
+        .bar:nth-child(2) { height: 85px; }
+        .bar:nth-child(3) { height: 115px; }
+        .bar:nth-child(4) { height: 150px; }
+        .bar:nth-child(5) { height: 185px; }
+
+        .growth-arrow {
+            position: absolute;
+            width: 240px;
+            height: 150px;
+            top: 0;
+            left: 15px;
+            overflow: visible;
+        }
+
+        .section-title {
+            font-size: 32px;
+            margin-bottom: 30px;
+            color: #182b49;
+        }
+
+        .section-intro {
+            color: #64748b;
+            max-width: 750px;
+            margin-bottom: 25px;
+        }
+
+        .content-card {
+            padding: 25px;
+            border: 1px solid #e7eaf0;
+            border-radius: 9px;
+            margin-bottom: 20px;
+            background: #ffffff;
+        }
+
+        .content-card h3 {
+            margin-bottom: 8px;
+            color: #182b49;
+        }
+
+        .content-card p {
+            color: #64748b;
+        }
+
+        .skills-grid, .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-item {
+            padding: 18px;
+            background: #fff8f4;
+            border-radius: 7px;
+            color: #182b49;
+            font-weight: 600;
+        }
+
+        .project-label {
+            display: inline-block;
+            color: #b8785d;
+            font-size: 13px;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .contact-links a {
+            color: #182b49;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            background: #f8f9fb;
+            color: #64748b;
+            font-size: 14px;
+        }
+
+        @media (max-width: 800px) {
+            header {
+                align-items: flex-start;
+                gap: 15px;
+                flex-direction: column;
+            }
+
+            nav {
+                gap: 12px;
+            }
+
+            .hero {
+                flex-direction: column;
+                align-items: flex-start;
+                justify-content: center;
+            }
+
+            .growth-graphic {
+                align-self: center;
+            }
+
+            section {
+                padding: 65px 7%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="logo">B</div>
+    <nav>
+        <a href="#about">About</a>
+        <a href="#education">Education</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#equity-research">Equity Research</a>
+        <a href="#development">Professional Development</a>
+        <a href="#contact">Contact</a>
+    </nav>
+</header>
+
+<section class="hero" id="home">
+    <div class="hero-content">
+        <h1>Hi, I'm Bhavani Shankar.</h1>
+        <p>
+            Finance graduate with an interest in equity research,
+            financial analysis, company valuation and financial modelling.
+        </p>
+        <div class="buttons">
+            <a href="#projects" class="btn">View My Work</a>
+            <a href="#contact" class="btn btn-outline">Contact Me</a>
+        </div>
+    </div>
+
+    <div class="growth-graphic">
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+        <div class="bar"></div>
+
+        <svg class="growth-arrow" viewBox="0 0 260 160">
+            <path d="M10 140 L235 15" stroke="#294f91"
+                  stroke-width="5" fill="none"
+                  stroke-linecap="round"/>
+            <path d="M207 15 L235 15 L231 44"
+                  stroke="#294f91" stroke-width="5"
+                  fill="none" stroke-linecap="round"
+                  stroke-linejoin="round"/>
+        </svg>
+    </div>
+</section>
+
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+    <p class="section-intro">
+        I am a finance graduate with an academic background in finance
+        and investment banking. I am interested in understanding
+        businesses through financial statements, analysing company
+        performance and evaluating investment opportunities.
+        I enjoy applying financial concepts through independent
+        research and practical projects.
+    </p>
+</section>
+
+<section id="education">
+    <h2 class="section-title">Education</h2>
+
+    <div class="content-card">
+        <h3>MSc Finance and Investment Banking</h3>
+        <p>University of Hertfordshire | 2023 – 2025</p>
+        <p>Graduated with Commendation.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Bachelor of Business Administration (BBA)</h3>
+        <p>Vignan's Foundation for Science, Technology & Research | 2019 – 2022</p>
+    </div>
+</section>
+
+<section id="skills">
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+        <div class="skill-item">Financial Statement Analysis</div>
+        <div class="skill-item">Company Analysis</div>
+        <div class="skill-item">Equity Research</div>
+        <div class="skill-item">Company Valuation</div>
+        <div class="skill-item">Financial Modelling</div>
+        <div class="skill-item">Microsoft Excel</div>
+        <div class="skill-item">Power BI – Basic knowledge</div>
+        <div class="skill-item">Financial Ratio Analysis</div>
+    </div>
+</section>
+
+<section id="projects">
+    <h2 class="section-title">Projects</h2>
+
+    <div class="projects-grid">
+        <div class="content-card">
+            <span class="project-label">Valuation</span>
+            <h3>Apple – Valuation Project</h3>
+            <p>
+                Team-based project analysing Apple's business and
+                financial performance to assess whether the company
+                was overvalued or undervalued.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <span class="project-label">Financial Modelling</span>
+            <h3>ITC – Three-Statement Financial Model</h3>
+            <p>
+                Developed a five-year financial model with projections,
+                scenario analysis and variance analysis.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <span class="project-label">Company Analysis</span>
+            <h3>ITC and NTPC – Financial Analysis</h3>
+            <p>
+                Conducted structured company analysis using financial
+                statements, ratios and business performance indicators.
+            </p>
+        </div>
+
+        <div class="content-card">
+            <span class="project-label">Academic Research</span>
+            <h3>AI in UK Banking Risk Management</h3>
+            <p>
+                Dissertation examining the role of artificial intelligence
+                in banking risk management, with reference to HSBC and Barclays.
+            </p>
+        </div>
+    </div>
+</section>
+
+<section id="equity-research">
+    <h2 class="section-title">Equity Research</h2>
+    <p class="section-intro">
+        My interest in equity research lies in analysing businesses,
+        understanding financial performance, evaluating valuation
+        and studying investment opportunities.
+    </p>
+
+    <div class="content-card">
+        <h3>Research Interests</h3>
+        <p>
+            Financial statement analysis | Company fundamentals |
+            Industry analysis | Valuation | Investment research
+        </p>
+    </div>
+</section>
+
+<section id="development">
+    <h2 class="section-title">Professional Development</h2>
+
+    <div class="content-card">
+        <h3>CFA Program – Level I</h3>
+        <p>Appeared for CFA Level I (November 2026); results awaited.</p>
+    </div>
+
+    <div class="content-card">
+        <h3>Citi – Investment Banking Virtual Experience</h3>
+        <p>Completed an investment banking job simulation through Forage.</p>
+    </div>
+</section>
+
+<section id="contact">
+    <h2 class="section-title">Contact</h2>
+    <p class="section-intro">
+        I am open to entry-level opportunities in equity research,
+        financial analysis and related finance roles.
+    </p>
+
+    <div class="contact-links">
+        <a href="mailto:YOUR_EMAIL_ADDRESS">Email</a>
+        <a href="YOUR_LINKEDIN_URL" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+</section>
+
+<footer>
+    © 2026 Bhavani Shankar | Finance Portfolio
+</footer>
+
+</body>
+</html>
