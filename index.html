@@ -2,756 +2,498 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Bhavani Sankar - Finance and Investment Research Portfolio. Financial analysis, equity research, valuation and financial modelling.">
-  <title>Bhavani Sankar | Finance Portfolio</title>
-
-  <style>
-    :root {
-      --bg: #071321;
-      --panel: #101f31;
-      --panel2: #14263a;
-      --white: #f4f7fb;
-      --muted: #a8b7c9;
-      --accent: #49d6c5;
-      --blue: #6ea8fe;
-      --border: rgba(255,255,255,.09);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--white);
-      line-height: 1.65;
-    }
-
-    a { color: inherit; text-decoration: none; }
-
-    .container {
-      width: min(1120px, 90%);
-      margin: auto;
-    }
-
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(7,19,33,.94);
-      border-bottom: 1px solid var(--border);
-      backdrop-filter: blur(12px);
-    }
-
-    nav {
-      min-height: 72px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 20px;
-    }
-
-    .logo {
-      font-size: 21px;
-      font-weight: 800;
-      letter-spacing: .5px;
-    }
-
-    .logo span { color: var(--accent); }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 24px;
-      list-style: none;
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .nav-links a:hover { color: var(--accent); }
-
-    .menu-btn {
-      display: none;
-      background: var(--panel2);
-      color: white;
-      border: 1px solid var(--border);
-      padding: 8px 12px;
-      border-radius: 7px;
-      cursor: pointer;
-    }
-
-    .hero {
-      padding: 95px 0 75px;
-      background:
-        radial-gradient(ellipse at 85% 10%, rgba(73,214,197,.10), transparent 35%),
-        radial-gradient(ellipse at 10% 80%, rgba(110,168,254,.10), transparent 35%);
-    }
-
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1.3fr .7fr;
-      align-items: center;
-      gap: 55px;
-    }
-
-    .eyebrow {
-      color: var(--accent);
-      font-size: 12px;
-      font-weight: bold;
-      letter-spacing: 2px;
-      text-transform: uppercase;
-      margin-bottom: 17px;
-    }
-
-    h1 {
-      font-size: clamp(38px, 6vw, 64px);
-      line-height: 1.12;
-      margin-bottom: 20px;
-      letter-spacing: -1.8px;
-    }
-
-    h1 span { color: var(--accent); }
-
-    .hero-description {
-      color: var(--muted);
-      max-width: 620px;
-      font-size: 16px;
-      margin-bottom: 28px;
-    }
-
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
-    .btn {
-      display: inline-block;
-      padding: 12px 19px;
-      border-radius: 7px;
-      font-size: 13px;
-      font-weight: bold;
-      border: 1px solid var(--accent);
-      transition: .2s;
-    }
-
-    .btn-primary {
-      background: var(--accent);
-      color: #071321;
-    }
-
-    .btn-secondary { color: var(--accent); }
-
-    .btn:hover { transform: translateY(-2px); opacity: .88; }
-
-    .profile-card {
-      background: linear-gradient(145deg, var(--panel2), var(--panel));
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 30px;
-      box-shadow: 0 20px 55px rgba(0,0,0,.22);
-    }
-
-    .profile-icon {
-      width: 75px;
-      height: 75px;
-      border-radius: 18px;
-      display: grid;
-      place-items: center;
-      background: rgba(73,214,197,.12);
-      color: var(--accent);
-      font-size: 28px;
-      font-weight: bold;
-      margin-bottom: 22px;
-    }
-
-    .profile-card h3 { font-size: 20px; margin-bottom: 5px; }
-    .profile-card p { color: var(--muted); font-size: 13px; }
-
-    .profile-line {
-      border-top: 1px solid var(--border);
-      margin-top: 20px;
-      padding-top: 15px;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    section { padding: 75px 0; }
-
-    .section-heading { margin-bottom: 32px; }
-
-    .section-heading .eyebrow { margin-bottom: 8px; }
-
-    h2 {
-      font-size: clamp(27px, 4vw, 36px);
-      letter-spacing: -.7px;
-    }
-
-    .section-intro {
-      color: var(--muted);
-      max-width: 700px;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-
-    .dashboard-grid {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 16px;
-    }
-
-    .stat-card, .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 22px;
-    }
-
-    .stat-card .symbol {
-      color: var(--accent);
-      font-size: 23px;
-      margin-bottom: 12px;
-    }
-
-    .stat-card h3 { font-size: 15px; margin-bottom: 5px; }
-    .stat-card p { color: var(--muted); font-size: 12px; }
-
-    .two-column {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 20px;
-    }
-
-    .card h3 { font-size: 17px; margin-bottom: 12px; }
-    .card p, .card li { color: var(--muted); font-size: 14px; }
-    .card ul { padding-left: 19px; }
-
-    .skills-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
-    }
-
-    .skill { margin: 17px 0; }
-
-    .skill-label {
-      display: flex;
-      justify-content: space-between;
-      color: var(--muted);
-      font-size: 13px;
-      margin-bottom: 7px;
-    }
-
-    .bar {
-      height: 7px;
-      border-radius: 20px;
-      background: #26384c;
-      overflow: hidden;
-    }
-
-    .bar span {
-      display: block;
-      height: 100%;
-      background: linear-gradient(90deg, var(--accent), var(--blue));
-      border-radius: inherit;
-    }
-
-    .tag-list { display: flex; flex-wrap: wrap; gap: 9px; }
-
-    .tag {
-      background: rgba(73,214,197,.08);
-      color: var(--accent);
-      border: 1px solid rgba(73,214,197,.2);
-      border-radius: 6px;
-      padding: 7px 11px;
-      font-size: 12px;
-    }
-
-    .project-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 18px;
-    }
-
-    .project-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 25px;
-      transition: .2s;
-    }
-
-    .project-card:hover {
-      border-color: rgba(73,214,197,.55);
-      transform: translateY(-3px);
-    }
-
-    .project-number {
-      color: var(--accent);
-      font-size: 12px;
-      letter-spacing: 1px;
-      margin-bottom: 12px;
-    }
-
-    .project-card h3 { font-size: 18px; margin-bottom: 10px; }
-    .project-card p { color: var(--muted); font-size: 13px; }
-
-    .project-card .tag-list { margin-top: 17px; }
-
-    .timeline { display: grid; gap: 18px; }
-
-    .timeline-item {
-      border-left: 2px solid var(--accent);
-      padding: 4px 0 5px 20px;
-    }
-
-    .timeline-item h3 { font-size: 17px; }
-    .timeline-item .date {
-      color: var(--accent);
-      font-size: 12px;
-      margin: 4px 0 8px;
-    }
-
-    .timeline-item p { color: var(--muted); font-size: 14px; }
-
-    .contact-panel {
-      background: linear-gradient(130deg, #142b40, #102033);
-      border: 1px solid var(--border);
-      border-radius: 15px;
-      padding: 35px;
-    }
-
-    .contact-links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-top: 22px;
-    }
-
-    .contact-links a {
-      color: var(--accent);
-      border: 1px solid rgba(73,214,197,.3);
-      border-radius: 7px;
-      padding: 10px 14px;
-      font-size: 13px;
-    }
-
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 24px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    .muted { color: var(--muted); }
-
-    @media (max-width: 850px) {
-      .hero-grid { grid-template-columns: 1fr; }
-      .profile-card { max-width: 500px; }
-      .dashboard-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 650px) {
-      .menu-btn { display: block; }
-      .nav-links {
-        display: none;
-        position: absolute;
-        top: 72px;
-        left: 0;
-        width: 100%;
-        background: var(--panel);
-        padding: 20px 5%;
-        flex-direction: column;
-        align-items: flex-start;
-        border-bottom: 1px solid var(--border);
-      }
-      .nav-links.open { display: flex; }
-      .hero { padding: 65px 0 50px; }
-      section { padding: 55px 0; }
-      .two-column, .skills-grid, .project-grid {
-        grid-template-columns: 1fr;
-      }
-      .dashboard-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
-      .stat-card { padding: 15px; }
-      .contact-panel { padding: 23px; }
-    }
-
-    @media (max-width: 390px) {
-      .dashboard-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Bhavani Shankar - Finance, Investment Research, Equity Research and Valuation Portfolio">
+<title>Bhavani Shankar | Finance Portfolio</title>
+
+<style>
+:root {
+  --bg:#071321;
+  --panel:#102136;
+  --panel2:#142a40;
+  --white:#f4f7fb;
+  --muted:#a9b8c9;
+  --accent:#49d6c5;
+  --blue:#6ea8fe;
+  --border:rgba(255,255,255,.1);
+}
+* {margin:0;padding:0;box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  font-family:Arial,Helvetica,sans-serif;
+  background:var(--bg);
+  color:var(--white);
+  line-height:1.7;
+}
+a {text-decoration:none;color:inherit}
+.container {width:min(1100px,90%);margin:auto}
+header {
+  position:sticky;top:0;z-index:100;
+  background:rgba(7,19,33,.96);
+  border-bottom:1px solid var(--border);
+  backdrop-filter:blur(12px);
+}
+nav {
+  min-height:70px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+}
+.logo {font-size:24px;font-weight:bold}
+.logo span {color:var(--accent)}
+.nav-links {
+  display:flex;gap:19px;list-style:none;
+  color:var(--muted);font-size:12px;
+}
+.nav-links a:hover {color:var(--accent)}
+.menu-btn {
+  display:none;background:var(--panel2);
+  color:white;border:1px solid var(--border);
+  padding:8px 12px;border-radius:6px;
+}
+section {padding:75px 0;scroll-margin-top:75px}
+.hero {
+  min-height:570px;
+  display:flex;align-items:center;
+  background:
+    radial-gradient(circle at 85% 15%,rgba(73,214,197,.12),transparent 32%),
+    radial-gradient(circle at 10% 90%,rgba(110,168,254,.1),transparent 35%);
+}
+.hero-grid {
+  display:grid;grid-template-columns:1.3fr .7fr;
+  gap:45px;align-items:center;
+}
+.eyebrow {
+  color:var(--accent);font-size:12px;
+  font-weight:bold;letter-spacing:2px;
+  margin-bottom:13px;
+}
+h1 {font-size:clamp(40px,6vw,65px);line-height:1.12}
+h1 span,h2 span {color:var(--accent)}
+.hero h2 {font-size:24px;color:var(--accent);margin:14px 0}
+.hero-description {color:var(--muted);max-width:650px;margin:18px 0 25px}
+.actions {display:flex;flex-wrap:wrap;gap:12px}
+.btn {
+  display:inline-block;padding:11px 19px;
+  border-radius:6px;font-size:13px;font-weight:bold;
+  border:1px solid var(--accent);
+}
+.btn-primary {background:var(--accent);color:var(--bg)}
+.btn-secondary {color:var(--accent)}
+.btn:hover {opacity:.85}
+.profile-card,.card,.project-card,.stat-card {
+  background:var(--panel);
+  border:1px solid var(--border);
+  border-radius:12px;padding:24px;
+}
+.profile-card {background:linear-gradient(145deg,var(--panel2),var(--panel))}
+.profile-icon {
+  width:75px;height:75px;border-radius:18px;
+  display:grid;place-items:center;
+  background:rgba(73,214,197,.12);
+  color:var(--accent);font-size:27px;font-weight:bold;
+  margin-bottom:20px;
+}
+.profile-card h3 {font-size:20px}
+.profile-card p,.profile-line {color:var(--muted);font-size:13px}
+.profile-line {border-top:1px solid var(--border);padding-top:12px;margin-top:13px}
+.section-heading {margin-bottom:30px}
+.section-heading h2 {font-size:34px}
+.section-intro {color:var(--muted);max-width:720px;margin-top:8px;font-size:14px}
+.grid-2 {display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.grid-3 {display:grid;grid-template-columns:repeat(3,1fr);gap:17px}
+.dashboard-grid {display:grid;grid-template-columns:repeat(4,1fr);gap:15px}
+.stat-card .symbol {font-size:25px;color:var(--accent)}
+.stat-card h3 {font-size:15px;margin:9px 0 4px}
+.stat-card p {font-size:12px;color:var(--muted)}
+.card h3 {font-size:18px;margin-bottom:12px}
+.card p,.card li {font-size:14px;color:var(--muted)}
+.card ul {padding-left:19px}
+.tag-list {display:flex;flex-wrap:wrap;gap:9px;margin-top:15px}
+.tag {
+  padding:6px 10px;border-radius:5px;
+  background:rgba(73,214,197,.08);
+  color:var(--accent);font-size:12px;
+  border:1px solid rgba(73,214,197,.2);
+}
+.project-card {transition:.2s}
+.project-card:hover {transform:translateY(-3px);border-color:var(--accent)}
+.project-number {color:var(--accent);font-size:12px;letter-spacing:1px}
+.project-card h3 {font-size:17px;margin:10px 0}
+.project-card p {font-size:13px;color:var(--muted)}
+.timeline {display:grid;gap:22px}
+.timeline-item {border-left:2px solid var(--accent);padding-left:18px}
+.timeline-item h3 {font-size:16px}
+.timeline-item .date {color:var(--accent);font-size:12px;margin:4px 0 8px}
+.timeline-item p {color:var(--muted);font-size:13px}
+.skill {margin:17px 0}
+.skill-label {font-size:13px;color:var(--muted);margin-bottom:6px}
+.bar {height:7px;background:#26384c;border-radius:20px;overflow:hidden}
+.bar span {display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--blue))}
+.contact-panel {
+  background:linear-gradient(130deg,#142b40,#102033);
+  border:1px solid var(--border);
+  border-radius:14px;padding:35px;
+}
+.contact-links {display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+.contact-links a {
+  padding:10px 14px;border:1px solid rgba(73,214,197,.35);
+  border-radius:6px;color:var(--accent);font-size:13px;
+}
+footer {
+  border-top:1px solid var(--border);
+  padding:22px;text-align:center;color:var(--muted);font-size:12px;
+}
+@media(max-width:850px) {
+  .hero-grid {grid-template-columns:1fr}
+  .dashboard-grid {grid-template-columns:repeat(2,1fr)}
+  .grid-3 {grid-template-columns:1fr 1fr}
+}
+@media(max-width:650px) {
+  .menu-btn {display:block;cursor:pointer}
+  .nav-links {
+    display:none;position:absolute;top:70px;left:0;width:100%;
+    background:var(--panel);padding:20px 5%;
+    flex-direction:column;align-items:flex-start;
+  }
+  .nav-links.open {display:flex}
+  .grid-2,.grid-3 {grid-template-columns:1fr}
+  .hero {padding:65px 0}
+  section {padding:55px 0}
+  .contact-panel {padding:23px}
+}
+</style>
 </head>
 
 <body>
 
 <header>
-  <nav class="container">
-    <a class="logo" href="#home">BS<span>.</span></a>
-
-    <button class="menu-btn" id="menuBtn" aria-label="Toggle navigation"
-      aria-expanded="false">☰</button>
-
-    <ul class="nav-links" id="navLinks">
-      <li><a href="#about">About</a></li>
-      <li><a href="#dashboard">Dashboard</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
-      <li><a href="#contact">Contact</a></li>
-    </ul>
-  </nav>
+<nav class="container">
+  <a href="#home" class="logo">BS<span>.</span></a>
+  <button class="menu-btn" id="menuBtn" aria-label="Toggle menu">☰</button>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#home">Home</a></li>
+    <li><a href="#about">About</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#valuation">Valuation</a></li>
+    <li><a href="#development">Development</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
 </header>
 
 <main>
-  <section class="hero" id="home">
-    <div class="container hero-grid">
-      <div>
-        <div class="eyebrow">Finance • Investment Research • Valuation</div>
-        <h1>Bhavani <span>Sankar</span></h1>
-        <p class="hero-description">
-          MSc Finance & Investment Banking graduate with an interest in
-          equity research, financial analysis, company valuation and
-          financial modelling. I enjoy understanding businesses through
-          financial statements, industry research and data-driven analysis.
-        </p>
-        <div class="actions">
-          <a class="btn btn-primary" href="#projects">Explore My Projects</a>
-          <a class="btn btn-secondary" href="#contact">Contact Me</a>
-        </div>
-      </div>
 
-      <div class="profile-card">
-        <div class="profile-icon">BS</div>
-        <h3>Finance Professional</h3>
-        <p>Finance & Investment Banking Graduate</p>
-        <div class="profile-line">University of Hertfordshire, UK</div>
-        <div class="profile-line">CFA Level I – November 2026 examination, results awaited</div>
-        <div class="profile-line">Based in India • Open to entry-level opportunities</div>
+<!-- 1. HOME -->
+<section class="hero" id="home">
+<div class="container hero-grid">
+  <div>
+    <div class="eyebrow">WELCOME TO MY PROFESSIONAL PORTFOLIO</div>
+    <h1>Bhavani <span>Shankar</span></h1>
+    <h2>Finance & Investment Research</h2>
+    <p class="hero-description">
+      MSc Finance & Investment Banking graduate with an interest in
+      equity research, financial analysis, company valuation and
+      financial modelling. Passionate about understanding businesses
+      through financial statements, research and data-driven analysis.
+    </p>
+    <div class="actions">
+      <a class="btn btn-primary" href="#projects">Explore My Projects</a>
+      <a class="btn btn-secondary" href="#contact">Get In Touch</a>
+    </div>
+  </div>
+
+  <div class="profile-card">
+    <div class="profile-icon">BS</div>
+    <h3>Bhavani Shankar</h3>
+    <p>Finance & Investment Banking Graduate</p>
+    <div class="profile-line">University of Hertfordshire, UK</div>
+    <div class="profile-line">CFA Level I – November 2026 examination, results awaited</div>
+    <div class="profile-line">Finance | Research | Valuation</div>
+  </div>
+</div>
+</section>
+
+<!-- 2. ABOUT ME -->
+<section id="about">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">INTRODUCTION</div>
+    <h2>About <span>Me</span></h2>
+    <p class="section-intro">My academic background, professional interests and approach to finance.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Who I Am</h3>
+      <p>
+        I graduated with an MSc in Finance & Investment Banking from
+        the University of Hertfordshire, UK, in February 2026.
+        I have developed a foundation in financial statement analysis,
+        ratio analysis, company analysis, investment research and
+        Excel-based financial modelling.
+      </p>
+      <br>
+      <p>
+        I am interested in applying financial knowledge and analytical
+        skills to understand business performance, evaluate companies
+        and support investment and financial decision-making.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Professional Interests</h3>
+      <div class="tag-list">
+        <span class="tag">Equity Research</span>
+        <span class="tag">Investment Research</span>
+        <span class="tag">Financial Analysis</span>
+        <span class="tag">FP&A</span>
+        <span class="tag">Corporate Finance</span>
+        <span class="tag">Company Valuation</span>
+        <span class="tag">Financial Modelling</span>
+        <span class="tag">Capital Markets</span>
       </div>
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
-  <section id="about">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Profile</div>
-        <h2>About Me</h2>
-        <p class="section-intro">
-          A finance graduate interested in connecting financial data,
-          business performance and investment research.
-        </p>
-      </div>
+<!-- 3. EDUCATION -->
+<section id="education">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">ACADEMIC BACKGROUND</div>
+    <h2>My <span>Education</span></h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>MSc Finance & Investment Banking</h3>
+      <p>University of Hertfordshire, United Kingdom</p>
+      <p class="date">Graduated February 2026</p>
+      <div class="tag-list"><span class="tag">Commendation</span><span class="tag">Finance</span><span class="tag">Investment Banking</span></div>
+    </div>
+    <div class="card">
+      <h3>Bachelor of Business Administration</h3>
+      <p>Vignan's Foundation for Science, Technology & Research</p>
+      <p class="date">2019 – 2022</p>
+      <div class="tag-list"><span class="tag">Business Administration</span><span class="tag">Management</span></div>
+    </div>
+  </div>
+</div>
+</section>
 
-      <div class="two-column">
-        <div class="card">
-          <h3>Professional Summary</h3>
-          <p>
-            I graduated with an MSc in Finance & Investment Banking from
-            the University of Hertfordshire, UK, in February 2026.
-            My academic and practical work has helped me develop a
-            foundation in financial statement analysis, ratio analysis,
-            company research, valuation and Excel-based financial modelling.
-          </p>
-          <br>
-          <p>
-            I am looking to begin my career in a role where I can contribute
-            to financial research, analytical work and business decision-making
-            while continuing to develop my technical skills.
-          </p>
-        </div>
-
-        <div class="card">
-          <h3>Areas of Interest</h3>
-          <div class="tag-list">
-            <span class="tag">Equity Research</span>
-            <span class="tag">Investment Research</span>
-            <span class="tag">Financial Analysis</span>
-            <span class="tag">FP&A</span>
-            <span class="tag">Corporate Finance</span>
-            <span class="tag">Company Valuation</span>
-            <span class="tag">Financial Modelling</span>
-            <span class="tag">Capital Markets</span>
-          </div>
-        </div>
+<!-- 4. SKILLS -->
+<section id="skills">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">CAPABILITIES</div>
+    <h2>Skills & <span>Tools</span></h2>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Financial Skills</h3>
+      <div class="tag-list">
+        <span class="tag">Financial Statement Analysis</span>
+        <span class="tag">Ratio Analysis</span>
+        <span class="tag">Company Analysis</span>
+        <span class="tag">Equity Research</span>
+        <span class="tag">DCF Valuation</span>
+        <span class="tag">Financial Forecasting</span>
+        <span class="tag">Corporate Finance</span>
+        <span class="tag">Investment Research</span>
+        <span class="tag">Data Interpretation</span>
       </div>
     </div>
-  </section>
-
-  <section id="dashboard">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Overview</div>
-        <h2>Finance Dashboard</h2>
-        <p class="section-intro">
-          A snapshot of my education, analytical focus and project work.
-        </p>
+    <div class="card">
+      <h3>Technical Skills</h3>
+      <div class="skill">
+        <div class="skill-label">Microsoft Excel</div>
+        <div class="bar"><span style="width:85%"></span></div>
       </div>
+      <div class="skill">
+        <div class="skill-label">Microsoft PowerPoint</div>
+        <div class="bar"><span style="width:80%"></span></div>
+      </div>
+      <div class="skill">
+        <div class="skill-label">Microsoft Word</div>
+        <div class="bar"><span style="width:80%"></span></div>
+      </div>
+      <div class="skill">
+        <div class="skill-label">Power BI – Basic</div>
+        <div class="bar"><span style="width:45%"></span></div>
+      </div>
+      <p style="color:var(--muted);font-size:11px;margin-top:12px">Visual indicators are illustrative, not formal proficiency scores.</p>
+    </div>
+  </div>
+</div>
+</section>
 
-      <div class="dashboard-grid">
-        <div class="stat-card">
-          <div class="symbol">◎</div>
-          <h3>Financial Analysis</h3>
-          <p>Statements, ratios and performance</p>
-        </div>
-        <div class="stat-card">
-          <div class="symbol">↗</div>
-          <h3>Equity Research</h3>
-          <p>Companies, industries and markets</p>
-        </div>
-        <div class="stat-card">
-          <div class="symbol">▦</div>
-          <h3>Financial Modelling</h3>
-          <p>Integrated three-statement model</p>
-        </div>
-        <div class="stat-card">
-          <div class="symbol">◇</div>
-          <h3>Valuation</h3>
-          <p>DCF and financial metrics</p>
-        </div>
+<!-- 5. PROJECTS -->
+<section id="projects">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">PRACTICAL WORK</div>
+    <h2>My <span>Projects</span></h2>
+    <p class="section-intro">Selected academic and financial analysis projects.</p>
+  </div>
+  <div class="grid-2">
+    <article class="project-card">
+      <div class="project-number">PROJECT 01</div>
+      <h3>ITC Limited – Three-Statement Financial Model</h3>
+      <p>Developed a five-year integrated Income Statement, Balance Sheet and Cash Flow model, including financial forecasting, ratio analysis, scenario analysis and performance evaluation.</p>
+      <div class="tag-list"><span class="tag">Excel</span><span class="tag">Financial Modelling</span><span class="tag">Forecasting</span></div>
+    </article>
+    <article class="project-card">
+      <div class="project-number">PROJECT 02</div>
+      <h3>Apple Inc. – Financial Analysis & Valuation</h3>
+      <p>Academic team project analysing financial statements, revenue trends, capital structure, historical stock performance, financial ratios and valuation metrics.</p>
+      <div class="tag-list"><span class="tag">Company Analysis</span><span class="tag">Valuation</span><span class="tag">Financial Ratios</span></div>
+    </article>
+    <article class="project-card">
+      <div class="project-number">PROJECT 03</div>
+      <h3>Dissertation – NSE Stock Market Performance</h3>
+      <p>Researched the impact of investment banking activities on stock market performance in India, considering IPOs, debt issuance, mergers and acquisitions and NSE-listed companies.</p>
+      <div class="tag-list"><span class="tag">NSE India</span><span class="tag">Investment Banking</span><span class="tag">Research</span></div>
+    </article>
+    <article class="project-card">
+      <div class="project-number">PROJECT 04</div>
+      <h3>Citigroup – Finance Job Simulation</h3>
+      <p>Analysed KPI trends, credit card sales performance, profitability metrics, Early Warning Triggers and Material Adverse Trends.</p>
+      <div class="tag-list"><span class="tag">KPI Analysis</span><span class="tag">Profitability</span><span class="tag">Risk Indicators</span></div>
+    </article>
+  </div>
+</div>
+</section>
+
+<!-- 6. VALUATION & EQUITY RESEARCH -->
+<section id="valuation">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">INVESTMENT ANALYSIS</div>
+    <h2>Valuation & <span>Equity Research</span></h2>
+    <p class="section-intro">
+      My areas of interest and analytical focus in company valuation
+      and investment research.
+    </p>
+  </div>
+  <div class="grid-3">
+    <div class="card">
+      <h3>Company Valuation</h3>
+      <p>Understanding company value through financial performance, forecasts and valuation frameworks.</p>
+      <div class="tag-list"><span class="tag">DCF</span><span class="tag">Valuation Metrics</span><span class="tag">Forecasting</span></div>
+    </div>
+    <div class="card">
+      <h3>Financial Analysis</h3>
+      <p>Reviewing financial statements, profitability, liquidity, leverage and operating performance.</p>
+      <div class="tag-list"><span class="tag">Ratio Analysis</span><span class="tag">Statements</span><span class="tag">Performance</span></div>
+    </div>
+    <div class="card">
+      <h3>Equity Research</h3>
+      <p>Studying companies, industries, market trends and business fundamentals to understand investment opportunities and risks.</p>
+      <div class="tag-list"><span class="tag">Company Research</span><span class="tag">Industry Analysis</span><span class="tag">Capital Markets</span></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 7. PROFESSIONAL DEVELOPMENT -->
+<section id="development">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">CONTINUOUS LEARNING</div>
+    <h2>Professional <span>Development</span></h2>
+    <p class="section-intro">Professional learning, certifications and finance-related development.</p>
+  </div>
+  <div class="grid-2">
+    <div class="card">
+      <h3>CFA Level I</h3>
+      <p>November 2026 examination – Results awaited.</p>
+    </div>
+    <div class="card">
+      <h3>3-Statement Financial Modeling Certification</h3>
+      <p>365 Financial Analyst</p>
+    </div>
+    <div class="card">
+      <h3>Finance Job Simulation Certification</h3>
+      <p>Citigroup – Forage</p>
+    </div>
+    <div class="card">
+      <h3>Ongoing Learning Interests</h3>
+      <p>Equity research, company valuation, financial modelling, capital markets and financial planning and analysis.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- 8. EXPERIENCE -->
+<section id="experience">
+<div class="container">
+  <div class="section-heading">
+    <div class="eyebrow">PROFESSIONAL BACKGROUND</div>
+    <h2>My <span>Experience</span></h2>
+  </div>
+  <div class="card">
+    <div class="timeline">
+      <div class="timeline-item">
+        <h3>Finance Intern</h3>
+        <div class="date">Cheemakurthy & Associates – Chartered Accountants</div>
+        <p>Assisted with financial statement preparation, reviewing transactions, invoices and accounting records, GST filing support, documentation, reporting and data verification.</p>
+      </div>
+      <div class="timeline-item">
+        <h3>Finance Job Simulation</h3>
+        <div class="date">Citigroup – Forage</div>
+        <p>Worked on KPI trends, credit card sales performance, profitability metrics, Early Warning Triggers and Material Adverse Trends.</p>
       </div>
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
-  <section id="skills">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Capabilities</div>
-        <h2>Skills & Tools</h2>
-        <p class="section-intro">
-          Skills developed through academic work, financial modelling
-          projects and internship experience.
-        </p>
-      </div>
-
-      <div class="skills-grid">
-        <div class="card">
-          <h3>Finance & Analytical Skills</h3>
-          <div class="tag-list">
-            <span class="tag">Financial Statement Analysis</span>
-            <span class="tag">Ratio Analysis</span>
-            <span class="tag">Company Analysis</span>
-            <span class="tag">Equity Research</span>
-            <span class="tag">DCF Valuation</span>
-            <span class="tag">Corporate Finance</span>
-            <span class="tag">Financial Forecasting</span>
-            <span class="tag">Investment Research</span>
-            <span class="tag">Data Interpretation</span>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Technical Skills</h3>
-          <div class="skill">
-            <div class="skill-label"><span>Microsoft Excel</span></div>
-            <div class="bar"><span style="width:85%"></span></div>
-          </div>
-          <div class="skill">
-            <div class="skill-label"><span>Microsoft PowerPoint</span></div>
-            <div class="bar"><span style="width:80%"></span></div>
-          </div>
-          <div class="skill">
-            <div class="skill-label"><span>Microsoft Word</span></div>
-            <div class="bar"><span style="width:80%"></span></div>
-          </div>
-          <div class="skill">
-            <div class="skill-label"><span>Power BI – Basic</span></div>
-            <div class="bar"><span style="width:45%"></span></div>
-          </div>
-          <p class="muted" style="font-size:11px;margin-top:12px">
-            Bars are illustrative visual indicators, not formal proficiency scores.
-          </p>
-        </div>
-      </div>
+<!-- 9. CONTACT -->
+<section id="contact">
+<div class="container">
+  <div class="contact-panel">
+    <div class="eyebrow">LET'S CONNECT</div>
+    <h2>Contact <span>Me</span></h2>
+    <p class="section-intro">
+      I am exploring entry-level opportunities in equity research,
+      investment research, financial analysis, FP&A and related finance roles.
+      I welcome professional connections and opportunities to learn and contribute.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:bhavanisankar0706@gmail.com">Email</a>
+      <a href="https://www.linkedin.com/in/bhavani-sankar-thanniru/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://github.com/bhavanisankar0706" target="_blank" rel="noopener noreferrer">GitHub</a>
     </div>
-  </section>
+  </div>
+</div>
+</section>
 
-  <section id="projects">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Selected Work</div>
-        <h2>Finance Projects</h2>
-        <p class="section-intro">
-          Academic and independent projects focused on financial analysis,
-          valuation and investment research.
-        </p>
-      </div>
-
-      <div class="project-grid">
-        <article class="project-card">
-          <div class="project-number">PROJECT 01</div>
-          <h3>ITC Limited – Three-Statement Financial Model</h3>
-          <p>
-            Developed a five-year integrated financial model covering
-            the Income Statement, Balance Sheet and Cash Flow Statement.
-            Work included financial forecasting, ratio analysis,
-            scenario analysis and company performance evaluation.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Excel</span>
-            <span class="tag">Financial Modelling</span>
-            <span class="tag">Forecasting</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">PROJECT 02</div>
-          <h3>Apple Inc. – Financial Analysis & Valuation</h3>
-          <p>
-            Academic team project analysing financial statements,
-            revenue trends, capital structure, historical stock
-            performance, financial ratios and valuation metrics.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Company Analysis</span>
-            <span class="tag">Valuation</span>
-            <span class="tag">Financial Ratios</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">PROJECT 03</div>
-          <h3>Dissertation – NSE Stock Market Performance</h3>
-          <p>
-            Researched the impact of investment banking activities
-            on stock market performance in India, considering IPOs,
-            debt issuance, mergers and acquisitions, NSE-listed
-            companies and market trends.
-          </p>
-          <div class="tag-list">
-            <span class="tag">Investment Banking</span>
-            <span class="tag">NSE India</span>
-            <span class="tag">Research</span>
-          </div>
-        </article>
-
-        <article class="project-card">
-          <div class="project-number">PROJECT 04</div>
-          <h3>Citigroup – Finance Job Simulation</h3>
-          <p>
-            Completed a finance job simulation involving KPI trends,
-            credit card sales performance, profitability metrics,
-            Early Warning Triggers (EWT) and Material Adverse Trends (MAT).
-          </p>
-          <div class="tag-list">
-            <span class="tag">KPI Analysis</span>
-            <span class="tag">Profitability</span>
-            <span class="tag">Risk Indicators</span>
-          </div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <section id="experience">
-    <div class="container">
-      <div class="section-heading">
-        <div class="eyebrow">Background</div>
-        <h2>Experience & Education</h2>
-      </div>
-
-      <div class="two-column">
-        <div class="card">
-          <h3>Experience</h3>
-          <div class="timeline">
-            <div class="timeline-item">
-              <h3>Finance Intern</h3>
-              <div class="date">Cheemakurthy & Associates – Chartered Accountants</div>
-              <p>
-                Assisted with financial statement preparation, reviewing
-                transactions, invoices and accounting records, GST filing
-                support, documentation, reporting and data verification.
-              </p>
-            </div>
-            <div class="timeline-item">
-              <h3>Finance Job Simulation</h3>
-              <div class="date">Citigroup – Forage</div>
-              <p>
-                Worked on KPI trends, credit card sales performance,
-                profitability metrics and financial risk indicators.
-              </p>
-            </div>
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>Education & Certifications</h3>
-          <div class="timeline">
-            <div class="timeline-item">
-              <h3>MSc Finance & Investment Banking</h3>
-              <div class="date">University of Hertfordshire, UK | February 2026</div>
-              <p>Graduated with Commendation.</p>
-            </div>
-            <div class="timeline-item">
-              <h3>Bachelor of Business Administration</h3>
-              <div class="date">Vignan's Foundation for Science, Technology & Research | 2019–2022</div>
-              <p>Undergraduate business education.</p>
-            </div>
-            <div class="timeline-item">
-              <h3>3-Statement Financial Modeling Certification</h3>
-              <div class="date">365 Financial Analyst</div>
-            </div>
-            <div class="timeline-item">
-              <h3>Finance Job Simulation Certification</h3>
-              <div class="date">Citigroup – Forage</div>
-            </div>
-            <div class="timeline-item">
-              <h3>CFA Level I</h3>
-              <div class="date">November 2026 examination – Results awaited</div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="contact">
-    <div class="container">
-      <div class="contact-panel">
-        <div class="eyebrow">Get In Touch</div>
-        <h2>Let's Connect</h2>
-        <p class="section-intro">
-          I am interested in entry-level opportunities in equity research,
-          investment research, financial analysis, FP&A and related finance
-          roles. Feel free to connect with me.
-        </p>
-
-        <div class="contact-links">
-          <a href="mailto:bhavanisankar0706@gmail.com">Email Me</a>
-          <a href="https://www.linkedin.com/in/bhavani-sankar-thanniru/"
-             target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/bhavanisankar0706"
-             target="_blank" rel="noopener noreferrer">GitHub</a>
-        </div>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
-  <div class="container">
-    © <span id="year"></span> Bhavani Sankar | Finance & Investment Research Portfolio
-  </div>
+  © <span id="year"></span> Bhavani Shankar | Finance & Investment Research Portfolio
 </footer>
 
 <script>
-  const menuBtn = document.getElementById("menuBtn");
-  const navLinks = document.getElementById("navLinks");
+const menuBtn = document.getElementById("menuBtn");
+const navLinks = document.getElementById("navLinks");
 
-  menuBtn.addEventListener("click", () => {
-    const isOpen = navLinks.classList.toggle("open");
-    menuBtn.setAttribute("aria-expanded", String(isOpen));
-  });
+menuBtn.addEventListener("click", () => {
+  navLinks.classList.toggle("open");
+});
 
-  navLinks.querySelectorAll("a").forEach(link => {
-    link.addEventListener("click", () => {
-      navLinks.classList.remove("open");
-      menuBtn.setAttribute("aria-expanded", "false");
-    });
-  });
+navLinks.querySelectorAll("a").forEach(link => {
+  link.addEventListener("click", () => navLinks.classList.remove("open"));
+});
 
-  document.getElementById("year").textContent = new Date().getFullYear();
+document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>
 </html>
+
 
